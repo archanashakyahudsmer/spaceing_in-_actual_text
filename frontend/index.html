@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f7fc">
+  <title>Span Space Normalizer</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main class="page">
+    <section class="shell">
+      <header class="header">
+        <div class="brand">PDF</div>
+        <div>
+          <p class="eyebrow">ACCESSIBILITY PDF TOOL</p>
+          <h1>Span Space Normalizer</h1>
+          <p class="subtitle">Check and normalize boundary spaces in actual text inside PDF Span tags.</p>
+        </div>
+      </header>
+
+      <nav class="workflow" aria-label="Processing steps">
+        <div class="step active" id="step-upload"><span class="step-number">1</span><div><b>Upload PDF</b><small>Select an already-tagged PDF</small></div></div>
+        <i></i>
+        <div class="step" id="step-process"><span class="step-number">2</span><div><b>Process PDF</b><small>Inspect Span text and correct boundaries</small></div></div>
+        <i></i>
+        <div class="step" id="step-download"><span class="step-number">3</span><div><b>Download PDF</b><small>Save the corrected document</small></div></div>
+      </nav>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <div><h2>Upload your document</h2><p>Choose the tagged PDF you want to check.</p></div>
+          <span class="file-label">.PDF</span>
+        </div>
+
+        <input id="file-input" type="file" accept=".pdf,application/pdf" hidden>
+        <button class="dropzone" id="dropzone" type="button">
+          <span class="upload-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4.5 15.5v3A1.5 1.5 0 0 0 6 20h12a1.5 1.5 0 0 0 1.5-1.5v-3"/></svg>
+          </span>
+          <strong id="file-title">Choose a PDF to upload</strong>
+          <span id="file-subtitle">Click to browse your computer, or drag and drop a PDF here</span>
+        </button>
+
+        <div class="rule">
+          <div class="rule-icon">Aa</div>
+          <div><b>Normalization rule</b>
+            <p>Every non-empty Span's actual text must have exactly one ordinary space at the beginning and one at the end. Internal spaces are preserved exactly. Empty text is left unchanged.</p>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="primary" id="process-button" type="button" disabled>
+            <span id="process-label">Process PDF</span><span aria-hidden="true">→</span>
+          </button>
+          <button class="text-button" id="remove-button" type="button" hidden>Remove file</button>
+        </div>
+
+        <div id="status" class="status" role="status" aria-live="polite" hidden></div>
+        <section id="result" class="result" hidden>
+          <div class="result-heading"><span class="success-mark">✓</span><div><b>PDF processed successfully</b><small id="result-subtitle">Your normalized PDF is ready.</small></div></div>
+          <div class="stats" id="stats"></div>
+          <a id="download-link" class="download" href="#" download>↓ &nbsp; Download normalized PDF</a>
+          <details id="change-details" class="change-details" hidden>
+            <summary>View exactly which Span texts changed</summary>
+            <div id="change-list" class="change-list"></div>
+          </details>
+        </section>
+      </section>
+      <footer><span>Span Space Normalizer</span><span>Only leading and trailing spaces are normalized.</span></footer>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
